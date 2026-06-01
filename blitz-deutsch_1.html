@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blitz Deutsch — Nemis tili lug'at</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0e11;--bg2:#16161b;--bg3:#1f1f27;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--text:#f0f0f4;--muted:#8a8a9a;--accent:#4ade80;--accent2:#818cf8;--accent3:#fb923c;--danger:#f87171;--gold:#fbbf24;--radius:14px;--radius-sm:8px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(129,140,248,0.06) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 80% 80%,rgba(74,222,128,0.04) 0%,transparent 60%);pointer-events:none;z-index:0;}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 16px 80px;}
+header{display:flex;align-items:center;gap:12px;padding:20px 0 16px;border-bottom:1px solid var(--border);margin-bottom:20px;flex-wrap:wrap;}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.5px;color:var(--text);}
+.logo em{color:var(--accent);font-style:normal;}
+.tagline{font-size:12px;color:var(--muted);}
+.hud{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap;}
+.xp-wrap{display:flex;align-items:center;gap:6px;}
+.xp-track{width:80px;height:6px;background:var(--bg3);border-radius:99px;overflow:hidden;}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:99px;transition:width 0.5s ease;width:0%;}
+.xp-num{font-size:12px;color:var(--accent2);font-weight:500;min-width:36px;}
+.streak-badge{display:inline-flex;align-items:center;gap:3px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.25);color:var(--gold);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:500;}
+.lives{font-size:14px;letter-spacing:1px;}
+.section-label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px;font-family:'Syne',sans-serif;}
+.ltabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;}
+.ltab{padding:5px 13px;border-radius:99px;border:1px solid var(--border);font-size:12px;cursor:pointer;background:transparent;color:var(--muted);transition:all 0.15s;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:4px;}
+.ltab:hover{border-color:var(--border2);color:var(--text);}
+.ltab.active{background:var(--accent2);border-color:var(--accent2);color:#fff;}
+.ltab.done{background:rgba(74,222,128,0.12);border-color:rgba(74,222,128,0.3);color:var(--accent);}
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.mtab{padding:7px 16px;border-radius:var(--radius-sm);border:1px solid var(--border);font-size:13px;cursor:pointer;background:transparent;color:var(--muted);transition:all 0.15s;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:5px;}
+.mtab:hover{border-color:var(--border2);color:var(--text);}
+.mtab.active{background:rgba(129,140,248,0.15);border-color:var(--accent2);color:var(--accent2);}
+.prog-bar{height:3px;background:var(--bg3);border-radius:99px;margin-bottom:20px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--accent);border-radius:99px;transition:width 0.3s;width:0%;}
+.card-zone{margin-bottom:14px;}
+.card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:32px 24px 24px;text-align:center;cursor:pointer;transition:border-color 0.3s,transform 0.15s;position:relative;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,0.18);}
+.card.correct-flash{border-color:var(--accent);background:rgba(74,222,128,0.06);}
+.card.wrong-flash{border-color:var(--danger);background:rgba(248,113,113,0.06);}
+.card-ni{cursor:default;}.card-ni:hover{transform:none;}
+.badge-lekt{position:absolute;top:12px;left:14px;font-size:10px;font-weight:600;font-family:'Syne',sans-serif;letter-spacing:0.5px;color:var(--muted);background:var(--bg3);border:1px solid var(--border);padding:2px 8px;border-radius:99px;}
+.badge-type{position:absolute;top:12px;right:14px;font-size:10px;padding:2px 8px;border-radius:99px;font-weight:500;}
+.bt-noun{background:rgba(129,140,248,0.15);color:var(--accent2);border:1px solid rgba(129,140,248,0.3);}
+.bt-verb{background:rgba(74,222,128,0.12);color:var(--accent);border:1px solid rgba(74,222,128,0.3);}
+.bt-adj{background:rgba(251,191,36,0.12);color:var(--gold);border:1px solid rgba(251,191,36,0.3);}
+.bt-phrase{background:rgba(251,146,60,0.12);color:var(--accent3);border:1px solid rgba(251,146,60,0.3);}
+.bt-other{background:var(--bg3);color:var(--muted);border:1px solid var(--border);}
+.card-de{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.2;}
+.card-uz{font-size:19px;color:var(--accent);font-weight:500;margin-top:10px;animation:fadeIn 0.25s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.card-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+.tap-hint{font-size:11px;color:rgba(255,255,255,0.2);margin-top:12px;}
+.actions{display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap;}
+.btn{padding:9px 20px;border-radius:var(--radius-sm);border:1px solid var(--border2);font-size:14px;cursor:pointer;background:transparent;color:var(--text);transition:all 0.15s;display:inline-flex;align-items:center;gap:6px;font-family:'DM Sans',sans-serif;}
+.btn:hover{background:var(--bg3);}
+.btn:active{transform:scale(0.97);}
+.btn-ok{border-color:rgba(74,222,128,0.4);color:var(--accent);}
+.btn-ok:hover{background:rgba(74,222,128,0.08);}
+.btn-no{border-color:rgba(248,113,113,0.4);color:var(--danger);}
+.btn-no:hover{background:rgba(248,113,113,0.08);}
+.btn-primary{background:var(--accent2);border-color:var(--accent2);color:#fff;}
+.btn-primary:hover{background:#6d76f5;}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;max-width:600px;margin-left:auto;margin-right:auto;}
+.opt{padding:11px 14px;border-radius:var(--radius-sm);border:1px solid var(--border2);font-size:13px;cursor:pointer;background:var(--bg2);color:var(--text);transition:all 0.15s;text-align:left;line-height:1.3;font-family:'DM Sans',sans-serif;}
+.opt:hover{background:var(--bg3);border-color:rgba(255,255,255,0.2);}
+.opt.correct{background:rgba(74,222,128,0.1)!important;border-color:var(--accent)!important;color:var(--accent)!important;}
+.opt.wrong{background:rgba(248,113,113,0.1)!important;border-color:var(--danger)!important;color:var(--danger)!important;}
+.type-wrap{display:flex;gap:8px;margin-bottom:10px;max-width:600px;margin-left:auto;margin-right:auto;}
+.type-wrap input{flex:1;font-size:16px;padding:11px 16px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);outline:none;font-family:'DM Sans',sans-serif;transition:border-color 0.2s;}
+.type-wrap input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(129,140,248,0.12);}
+.feedback{font-size:14px;padding:10px 14px;border-radius:var(--radius-sm);display:none;margin-bottom:10px;max-width:600px;margin-left:auto;margin-right:auto;}
+.fb-ok{background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.3);color:var(--accent);}
+.fb-no{background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.3);color:var(--danger);}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px;}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 8px;text-align:center;}
+.stat-n{font-size:22px;font-weight:700;font-family:'Syne',sans-serif;}
+.stat-l{font-size:11px;color:var(--muted);margin-top:2px;}
+.tools{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+.levelup{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-80px);background:rgba(129,140,248,0.95);color:#fff;padding:10px 24px;border-radius:99px;font-weight:600;font-family:'Syne',sans-serif;font-size:14px;z-index:1000;transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275),opacity 0.3s;opacity:0;pointer-events:none;white-space:nowrap;}
+.levelup.show{transform:translateX(-50%) translateY(0);opacity:1;}
+@media(max-width:480px){.card-de{font-size:22px;}.options{grid-template-columns:1fr;}.stats{grid-template-columns:repeat(2,1fr);}.hud{gap:6px;}.xp-track{width:60px;}}
+</style>
+</head>
+<body>
+<div class="levelup" id="levelup"></div>
+<div class="wrap">
+  <header>
+    <div><div class="logo">Blitz <em>Deutsch</em></div><div class="tagline">Blitz nemis tili markazi — A1 lug'at (L1–L8)</div></div>
+    <div class="hud">
+      <div class="xp-wrap"><div class="xp-track"><div class="xp-fill" id="xpFill"></div></div><span class="xp-num" id="xpNum">0 XP</span></div>
+      <div class="streak-badge">🔥 <span id="streakN">0</span></div>
+      <div class="lives" id="livesEl">❤️❤️❤️❤️❤️</div>
+    </div>
+  </header>
+  <div class="section-label">Darslik</div>
+  <div class="ltabs" id="ltabs"></div>
+  <div class="section-label">Rejim</div>
+  <div class="mtabs">
+    <button class="mtab active" onclick="setMode('flash',this)">🃏 Kartochka</button>
+    <button class="mtab" onclick="setMode('quiz',this)">✅ Test</button>
+    <button class="mtab" onclick="setMode('type',this)">⌨️ Yozish</button>
+    <button class="mtab" onclick="setMode('uz2de',this)">🔄 O'zb→Nem</button>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+  <!-- FLASH -->
+  <div id="flashPanel">
+    <div class="card-zone">
+      <div class="card" id="mainCard" onclick="flipCard()">
+        <span class="badge-lekt" id="fLekt"></span><span class="badge-type" id="fType"></span>
+        <div class="card-de" id="fDe"></div>
+        <div class="card-sub" id="fHint">Bosing — tarjimasini ko'ring</div>
+        <div class="card-uz" id="fUz" style="display:none"></div>
+        <div class="tap-hint" id="fTap">👆 bosing</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-no" id="btnHard" style="display:none" onclick="answerFlash(false)">✗ Qiyin</button>
+      <button class="btn btn-ok" id="btnEasy" style="display:none" onclick="answerFlash(true)">✓ Bildim!</button>
+      <button class="btn btn-primary" id="btnNext" onclick="nextWord()">→ Keyingisi</button>
+    </div>
+  </div>
+  <!-- QUIZ -->
+  <div id="quizPanel" style="display:none">
+    <div class="card-zone"><div class="card card-ni"><span class="badge-lekt" id="qLekt"></span><div class="card-de" id="qDe"></div><div class="card-sub">O'zbekchasi qaysi?</div></div></div>
+    <div class="options" id="optGrid"></div>
+  </div>
+  <!-- TYPE -->
+  <div id="typePanel" style="display:none">
+    <div class="card-zone"><div class="card card-ni"><span class="badge-lekt" id="tLekt"></span><div class="card-sub" style="margin-bottom:8px">O'zbekchasi:</div><div class="card-de" id="tUz" style="color:var(--accent);font-size:22px"></div><div class="card-sub" style="margin-top:6px">Nemischa yozing</div></div></div>
+    <div class="type-wrap"><input id="typeInput" type="text" placeholder="Nemischa so'z..." autocomplete="off" onkeydown="if(event.key==='Enter')checkType()"><button class="btn btn-primary" onclick="checkType()">✓</button></div>
+    <div class="feedback" id="typeFb"></div>
+    <div style="text-align:center"><button class="btn btn-primary" id="typeNextBtn" style="display:none" onclick="nextWord()">→ Keyingisi</button></div>
+  </div>
+  <!-- UZ2DE -->
+  <div id="uz2dePanel" style="display:none">
+    <div class="card-zone"><div class="card card-ni"><span class="badge-lekt" id="u2Lekt"></span><div class="card-sub" style="margin-bottom:8px">Nemischa tarjimasi:</div><div class="card-de" id="u2Uz" style="font-size:22px"></div><div class="card-sub" style="margin-top:6px">Nemischa varianti qaysi?</div></div></div>
+    <div class="options" id="u2Grid"></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="sTot" style="color:var(--accent2)">0</div><div class="stat-l">Jami</div></div>
+    <div class="stat"><div class="stat-n" id="sOk" style="color:var(--accent)">0</div><div class="stat-l">To'g'ri</div></div>
+    <div class="stat"><div class="stat-n" id="sWr" style="color:var(--danger)">0</div><div class="stat-l">Xato</div></div>
+    <div class="stat"><div class="stat-n" id="sXp" style="color:var(--gold)">0</div><div class="stat-l">XP</div></div>
+  </div>
+  <div class="tools">
+    <button class="btn" onclick="shuffleNow()" style="font-size:13px">🔀 Aralashtir</button>
+    <button class="btn" onclick="resetAll()" style="font-size:13px">↺ Qayta boshlash</button>
+  </div>
+</div>
+<script>
+const WORDS=[
+// ===== LEKTION 1 =====
+{de:"Hallo",uz:"Salom",l:"L1",t:"phrase"},
+{de:"Guten Tag",uz:"Hayrli kun",l:"L1",t:"phrase"},
+{de:"Guten Morgen",uz:"Hayrli tong",l:"L1",t:"phrase"},
+{de:"Guten Abend",uz:"Hayrli kech",l:"L1",t:"phrase"},
+{de:"Gute Nacht",uz:"Hayrli tun",l:"L1",t:"phrase"},
+{de:"Tschüs",uz:"Xayr",l:"L1",t:"phrase"},
+{de:"Auf Wiedersehen",uz:"Ko'rishguncha",l:"L1",t:"phrase"},
+{de:"Entschuldigung",uz:"Kechirasiz",l:"L1",t:"phrase"},
+{de:"Wie bitte?",uz:"Nima dedingiz?",l:"L1",t:"phrase"},
+{de:"Danke",uz:"Rahmat",l:"L1",t:"phrase"},
+{de:"Super!",uz:"Zo'r!",l:"L1",t:"phrase"},
+{de:"Sehr gut",uz:"Juda yaxshi",l:"L1",t:"phrase"},
+{de:"Gut",uz:"Yaxshi",l:"L1",t:"phrase"},
+{de:"Es geht",uz:"Bo'ladi",l:"L1",t:"phrase"},
+{de:"Nicht so gut",uz:"Unchalik yaxshi emas",l:"L1",t:"phrase"},
+{de:"Und dir?",uz:"Sendachi?",l:"L1",t:"phrase"},
+{de:"wie",uz:"Qanday",l:"L1",t:"other"},
+{de:"heißen",uz:"Nomlanmoq / atalmoq",l:"L1",t:"verb"},
+{de:"ich",uz:"Men",l:"L1",t:"other"},
+{de:"du",uz:"Sen",l:"L1",t:"other"},
+{de:"er / es / sie",uz:"U (erkak / narsa / ayol)",l:"L1",t:"other"},
+{de:"wir",uz:"Biz",l:"L1",t:"other"},
+{de:"Wer",uz:"Kim",l:"L1",t:"other"},
+{de:"Woher",uz:"Qayerdan",l:"L1",t:"other"},
+{de:"aus",uz:"Dan / -dan",l:"L1",t:"other"},
+{de:"das Alphabet",uz:"Alifbo",l:"L1",t:"noun"},
+{de:"der Name",uz:"Nom",l:"L1",t:"noun"},
+{de:"der Vorname",uz:"Ism",l:"L1",t:"noun"},
+{de:"der Familienname",uz:"Familiya",l:"L1",t:"noun"},
+{de:"der Herr",uz:"Janob",l:"L1",t:"noun"},
+{de:"die Frau",uz:"Xonim / ayol",l:"L1",t:"noun"},
+{de:"das Land",uz:"Mamlakat",l:"L1",t:"noun"},
+{de:"Deutschland",uz:"Germaniya",l:"L1",t:"noun"},
+{de:"die Schweiz",uz:"Shveytsariya",l:"L1",t:"noun"},
+{de:"Eritrea",uz:"Eritreya",l:"L1",t:"noun"},
+{de:"die Türkei",uz:"Turkiya",l:"L1",t:"noun"},
+{de:"Spanien",uz:"Ispaniya",l:"L1",t:"noun"},
+{de:"Frankreich",uz:"Fransiya",l:"L1",t:"noun"},
+{de:"Österreich",uz:"Avstriya",l:"L1",t:"noun"},
+{de:"die USA",uz:"AQSh",l:"L1",t:"noun"},
+{de:"die Musik",uz:"Musiqa",l:"L1",t:"noun"},
+{de:"die Information",uz:"Ma'lumot",l:"L1",t:"noun"},
+{de:"das Gespräch",uz:"Suhbat",l:"L1",t:"noun"},
+{de:"kommen",uz:"Kelmoq",l:"L1",t:"verb"},
+{de:"lernen",uz:"O'rganmoq",l:"L1",t:"verb"},
+// ===== LEKTION 2 =====
+{de:"Jahre alt",uz:"Yoshda",l:"L2",t:"phrase"},
+{de:"das Jahr",uz:"Yil",l:"L2",t:"noun"},
+{de:"alt",uz:"Eski / yoshda",l:"L2",t:"adj"},
+{de:"verheiratet",uz:"Uylangan",l:"L2",t:"adj"},
+{de:"haben",uz:"Ega bo'lmoq",l:"L2",t:"verb"},
+{de:"du hast",uz:"Sen egasan",l:"L2",t:"phrase"},
+{de:"das Kind",uz:"Bola",l:"L2",t:"noun"},
+{de:"keine Kinder",uz:"Bolasi yo'q",l:"L2",t:"phrase"},
+{de:"kein",uz:"Hech qanday / yo'q",l:"L2",t:"other"},
+{de:"wohnen",uz:"Yashamoq",l:"L2",t:"verb"},
+{de:"in",uz:"Ichida / da",l:"L2",t:"other"},
+{de:"das Interview",uz:"Suhbat / intervyu",l:"L2",t:"noun"},
+{de:"der Partner",uz:"Sherik (erkak)",l:"L2",t:"noun"},
+{de:"die Partnerin",uz:"Sherik (ayol)",l:"L2",t:"noun"},
+{de:"Wie alt seid ihr?",uz:"Sizlar necha yoshdasizlar?",l:"L2",t:"phrase"},
+{de:"ich bin 28 Jahre alt",uz:"Men 28 yoshdaman",l:"L2",t:"phrase"},
+{de:"sein",uz:"Bo'lmoq",l:"L2",t:"verb"},
+{de:"ich bin",uz:"Menman",l:"L2",t:"phrase"},
+{de:"du bist",uz:"Sensan",l:"L2",t:"phrase"},
+{de:"er / es / sie ist",uz:"U",l:"L2",t:"phrase"},
+{de:"wir sind",uz:"Biz",l:"L2",t:"phrase"},
+{de:"ihr",uz:"Sizlar",l:"L2",t:"other"},
+{de:"sie (Plural)",uz:"Ular",l:"L2",t:"other"},
+{de:"Wie alt",uz:"Necha yosh",l:"L2",t:"phrase"},
+{de:"Lebt ihr zusammen?",uz:"Sizlar birga yashaysizlarmi?",l:"L2",t:"phrase"},
+{de:"ja",uz:"Ha",l:"L2",t:"phrase"},
+{de:"zusammen",uz:"Birga",l:"L2",t:"other"},
+{de:"leben",uz:"Yashamoq / hayot kechirmoq",l:"L2",t:"verb"},
+{de:"aber",uz:"Lekin",l:"L2",t:"other"},
+{de:"wo",uz:"Qayerda",l:"L2",t:"other"},
+{de:"der Satz",uz:"Gap / ibora",l:"L2",t:"noun"},
+{de:"richtig",uz:"To'g'ri",l:"L2",t:"adj"},
+{de:"der Punkt",uz:"Nuqta",l:"L2",t:"noun"},
+{de:"die Zahl",uz:"Son",l:"L2",t:"noun"},
+{de:"das Rätsel",uz:"Jumboq / topishmoq",l:"L2",t:"noun"},
+{de:"falsch",uz:"Noto'g'ri",l:"L2",t:"adj"},
+{de:"minus",uz:"Minus",l:"L2",t:"other"},
+{de:"plus",uz:"Plus",l:"L2",t:"other"},
+{de:"geschieden sein",uz:"Ajrashgan bo'lmoq",l:"L2",t:"phrase"},
+{de:"der Single",uz:"Yolg'iz / juftsiz odam",l:"L2",t:"noun"},
+{de:"allein",uz:"Yolg'iz",l:"L2",t:"adj"},
+{de:"machen",uz:"Qilmoq",l:"L2",t:"verb"},
+{de:"beruflich",uz:"Kasbiy",l:"L2",t:"adj"},
+{de:"der Paketzusteller",uz:"Posilka yetkazuvchi (erkak)",l:"L2",t:"noun"},
+{de:"die Paketzustellerin",uz:"Posilka yetkazuvchi (ayol)",l:"L2",t:"noun"},
+{de:"arbeiten",uz:"Ishlamoq",l:"L2",t:"verb"},
+{de:"als",uz:"Sifatida / kabi",l:"L2",t:"other"},
+{de:"bei",uz:"Da (kimdir yonida)",l:"L2",t:"other"},
+{de:"die Firma",uz:"Firma / kompaniya",l:"L2",t:"noun"},
+{de:"der Job",uz:"Ish / kasb",l:"L2",t:"noun"},
+{de:"der Friseur",uz:"Sartarosh (erkak)",l:"L2",t:"noun"},
+{de:"die Friseurin",uz:"Sartarosh (ayol)",l:"L2",t:"noun"},
+{de:"der Kellner",uz:"Ofitsiant (erkak)",l:"L2",t:"noun"},
+{de:"die Kellnerin",uz:"Ofitsiantka (ayol)",l:"L2",t:"noun"},
+{de:"vielen Dank für das Interview!",uz:"Suhbat uchun katta rahmat!",l:"L2",t:"phrase"},
+{de:"der Beruf",uz:"Kasb",l:"L2",t:"noun"},
+{de:"der Ingenieur",uz:"Muhandis (erkak)",l:"L2",t:"noun"},
+{de:"die Ingenieurin",uz:"Muhandis (ayol)",l:"L2",t:"noun"},
+{de:"der Kfz-Mechatroniker",uz:"Avtomobil mexanigi (erkak)",l:"L2",t:"noun"},
+{de:"der Student",uz:"Talaba (erkak)",l:"L2",t:"noun"},
+{de:"die Studentin",uz:"Talaba (ayol)",l:"L2",t:"noun"},
+{de:"der Journalist",uz:"Jurnalist (erkak)",l:"L2",t:"noun"},
+{de:"die Journalistin",uz:"Jurnalist (ayol)",l:"L2",t:"noun"},
+{de:"der Architekt",uz:"Arxitektor (erkak)",l:"L2",t:"noun"},
+{de:"die Architektin",uz:"Arxitektor (ayol)",l:"L2",t:"noun"},
+{de:"der Arzt",uz:"Shifokor (erkak)",l:"L2",t:"noun"},
+{de:"die Ärztin",uz:"Shifokor (ayol)",l:"L2",t:"noun"},
+{de:"der Lehrer",uz:"O'qituvchi (erkak)",l:"L2",t:"noun"},
+{de:"die Lehrerin",uz:"O'qituvchi (ayol)",l:"L2",t:"noun"},
+{de:"der Verkäufer",uz:"Sotuvchi (erkak)",l:"L2",t:"noun"},
+{de:"die Verkäuferin",uz:"Sotuvchi (ayol)",l:"L2",t:"noun"},
+{de:"sammeln",uz:"Yig'moq",l:"L2",t:"verb"},
+{de:"von Beruf",uz:"Kasbi bo'yicha",l:"L2",t:"phrase"},
+{de:"die Stelle",uz:"Ish o'rni",l:"L2",t:"noun"},
+{de:"studieren",uz:"O'qimoq (universitetda)",l:"L2",t:"verb"},
+{de:"der Schüler",uz:"O'quvchi (o'g'il)",l:"L2",t:"noun"},
+{de:"die Schülerin",uz:"O'quvchi (qiz)",l:"L2",t:"noun"},
+{de:"der Rentner",uz:"Nafaqaxo'r (erkak)",l:"L2",t:"noun"},
+{de:"die Rentnerin",uz:"Nafaqaxo'r (ayol)",l:"L2",t:"noun"},
+{de:"die Ausbildung",uz:"Kasbiy ta'lim",l:"L2",t:"noun"},
+{de:"das Praktikum",uz:"Amaliyot",l:"L2",t:"noun"},
+{de:"der Moment",uz:"Lahza",l:"L2",t:"noun"},
+{de:"jetzt",uz:"Hozir",l:"L2",t:"other"},
+{de:"die Herkunft",uz:"Kelib chiqish",l:"L2",t:"noun"},
+{de:"der Wohnort",uz:"Yashash joyi",l:"L2",t:"noun"},
+{de:"das Alter",uz:"Yosh",l:"L2",t:"noun"},
+{de:"der Familienstand",uz:"Oilaviy holat",l:"L2",t:"noun"},
+{de:"das Studium",uz:"O'qish (universitet)",l:"L2",t:"noun"},
+{de:"die Krankenschwester",uz:"Hamshira",l:"L2",t:"noun"},
+{de:"das Tier",uz:"Hayvon",l:"L2",t:"noun"},
+{de:"der Tierarzt",uz:"Veterinar (erkak)",l:"L2",t:"noun"},
+{de:"die Tierärztin",uz:"Veterinar (ayol)",l:"L2",t:"noun"},
+{de:"der Schauspieler",uz:"Aktyor",l:"L2",t:"noun"},
+{de:"die Schauspielerin",uz:"Aktrisa",l:"L2",t:"noun"},
+{de:"der Sänger",uz:"Qo'shiqchi (erkak)",l:"L2",t:"noun"},
+{de:"die Sängerin",uz:"Qo'shiqchi (ayol)",l:"L2",t:"noun"},
+// ===== LEKTION 3 =====
+{de:"die Familie",uz:"Oila",l:"L3",t:"noun"},
+{de:"die Mutter",uz:"Ona",l:"L3",t:"noun"},
+{de:"der Vater",uz:"Ota",l:"L3",t:"noun"},
+{de:"die Schwester",uz:"Opa / singil",l:"L3",t:"noun"},
+{de:"glauben",uz:"Ishonmoq / o'ylamoq",l:"L3",t:"verb"},
+{de:"der Onkel",uz:"Tog'a / amaki",l:"L3",t:"noun"},
+{de:"die Oma",uz:"Buvi",l:"L3",t:"noun"},
+{de:"dein",uz:"Sening",l:"L3",t:"other"},
+{de:"das Enkelkind",uz:"Nevara / nabira",l:"L3",t:"noun"},
+{de:"der Papa",uz:"Dada",l:"L3",t:"noun"},
+{de:"die Mama",uz:"Ona",l:"L3",t:"noun"},
+{de:"die Eltern",uz:"Ota-ona",l:"L3",t:"noun"},
+{de:"der Sohn",uz:"O'g'il farzand",l:"L3",t:"noun"},
+{de:"die Tochter",uz:"Qiz farzand",l:"L3",t:"noun"},
+{de:"der Bruder",uz:"Aka / uka",l:"L3",t:"noun"},
+{de:"die Geschwister",uz:"Aka-ukalar / opa-singillar",l:"L3",t:"noun"},
+{de:"der Großvater",uz:"Bobo",l:"L3",t:"noun"},
+{de:"die Großmutter",uz:"Buvi",l:"L3",t:"noun"},
+{de:"die Großeltern",uz:"Bobo-buvi",l:"L3",t:"noun"},
+{de:"der Enkel",uz:"Nevara (o'g'il bola)",l:"L3",t:"noun"},
+{de:"die Enkelin",uz:"Nevara (qiz bola)",l:"L3",t:"noun"},
+{de:"der Ehemann",uz:"Er",l:"L3",t:"noun"},
+{de:"die Ehefrau",uz:"Xotin",l:"L3",t:"noun"},
+{de:"der Verwandte",uz:"Qarindosh (erkak)",l:"L3",t:"noun"},
+{de:"die Verwandte",uz:"Qarindosh (ayol)",l:"L3",t:"noun"},
+{de:"die Tante",uz:"Xola / amma",l:"L3",t:"noun"},
+{de:"das Fest",uz:"Bayram / tadbir",l:"L3",t:"noun"},
+{de:"die Liste",uz:"Ro'yxat",l:"L3",t:"noun"},
+{de:"nein",uz:"Yo'q",l:"L3",t:"phrase"},
+{de:"doch",uz:"Ha (inkor javobiga qarshi)",l:"L3",t:"phrase"},
+{de:"Polen",uz:"Polsha",l:"L3",t:"noun"},
+{de:"der Mann",uz:"Erkak / o'g'il",l:"L3",t:"noun"},
+{de:"das Mitglied",uz:"A'zo",l:"L3",t:"noun"},
+{de:"Spanisch",uz:"Ispan tili",l:"L3",t:"noun"},
+{de:"Englisch",uz:"Ingliz tili",l:"L3",t:"noun"},
+{de:"Russisch",uz:"Rus tili",l:"L3",t:"noun"},
+{de:"Chinesisch",uz:"Xitoy tili",l:"L3",t:"noun"},
+{de:"Polnisch",uz:"Polyak tili",l:"L3",t:"noun"},
+{de:"Französisch",uz:"Fransuz tili",l:"L3",t:"noun"},
+{de:"Italienisch",uz:"Italyan tili",l:"L3",t:"noun"},
+{de:"Türkisch",uz:"Turk tili",l:"L3",t:"noun"},
+{de:"Deutsch",uz:"Nemis tili",l:"L3",t:"noun"},
+{de:"Welche Sprachen sprichst du?",uz:"Qaysi tillarda gapirasan?",l:"L3",t:"phrase"},
+{de:"sehr gut",uz:"Juda yaxshi",l:"L3",t:"phrase"},
+{de:"welche",uz:"Qaysi",l:"L3",t:"other"},
+{de:"die Sprache",uz:"Til",l:"L3",t:"noun"},
+{de:"sprechen",uz:"Gapirmoq",l:"L3",t:"verb"},
+{de:"ein bisschen",uz:"Biroz / ozgina",l:"L3",t:"other"},
+{de:"gar nicht",uz:"Umuman emas",l:"L3",t:"other"},
+// ===== LEKTION 4 =====
+{de:"das Bett",uz:"Karavot / to'shak",l:"L4",t:"noun"},
+{de:"das Bild",uz:"Rasm / surat",l:"L4",t:"noun"},
+{de:"der Stuhl",uz:"Stul",l:"L4",t:"noun"},
+{de:"die Lampe",uz:"Lampa / chiroq",l:"L4",t:"noun"},
+{de:"der Sessel",uz:"Kreslo",l:"L4",t:"noun"},
+{de:"das Sofa",uz:"Divan",l:"L4",t:"noun"},
+{de:"der Tisch",uz:"Stol",l:"L4",t:"noun"},
+{de:"der Schrank",uz:"Shkaf",l:"L4",t:"noun"},
+{de:"der Teppich",uz:"Gilam",l:"L4",t:"noun"},
+{de:"das Regal",uz:"Javon",l:"L4",t:"noun"},
+{de:"zu Hause",uz:"Uyda",l:"L4",t:"phrase"},
+{de:"das Geschäft",uz:"Do'kon / magazin",l:"L4",t:"noun"},
+{de:"die Möbel",uz:"Mebellar",l:"L4",t:"noun"},
+{de:"groß",uz:"Katta",l:"L4",t:"adj"},
+{de:"schön",uz:"Chiroyli",l:"L4",t:"adj"},
+{de:"teuer",uz:"Qimmat",l:"L4",t:"adj"},
+{de:"hässlich",uz:"Xunuk",l:"L4",t:"adj"},
+{de:"günstig",uz:"Arzon",l:"L4",t:"adj"},
+{de:"Ich finde, …",uz:"Menimcha, …",l:"L4",t:"phrase"},
+{de:"finden",uz:"Topmoq / deb hisoblamoq",l:"L4",t:"verb"},
+{de:"Oh ja!",uz:"Ha, albatta!",l:"L4",t:"phrase"},
+{de:"Schau doch mal, da!",uz:"Qara-chi, u yoqda!",l:"L4",t:"phrase"},
+{de:"schauen",uz:"Qaramoq",l:"L4",t:"verb"},
+{de:"kennen",uz:"Bilmoq / tanimoq",l:"L4",t:"verb"},
+{de:"der Spiegel",uz:"Ko'zgu",l:"L4",t:"noun"},
+{de:"die Million",uz:"Million",l:"L4",t:"noun"},
+{de:"der Preis",uz:"Narx",l:"L4",t:"noun"},
+{de:"der Cent",uz:"Sent",l:"L4",t:"noun"},
+{de:"das Zimmer",uz:"Xona",l:"L4",t:"noun"},
+{de:"das Hotel",uz:"Mehmonxona",l:"L4",t:"noun"},
+{de:"der Stern",uz:"Yulduz",l:"L4",t:"noun"},
+{de:"modern",uz:"Zamonaviy",l:"L4",t:"adj"},
+{de:"praktisch",uz:"Qulay / amaliy",l:"L4",t:"adj"},
+{de:"zu",uz:"Juda / ortiqcha",l:"L4",t:"other"},
+{de:"klein",uz:"Kichik",l:"L4",t:"adj"},
+{de:"wie viel",uz:"Qancha / nechta",l:"L4",t:"other"},
+{de:"kosten",uz:"Turmoq (narxi bo'lmoq)",l:"L4",t:"verb"},
+{de:"das Glück",uz:"Omad / baxt",l:"L4",t:"noun"},
+{de:"nur",uz:"Faqat",l:"L4",t:"other"},
+{de:"der Euro",uz:"Yevro",l:"L4",t:"noun"},
+{de:"das Sonderangebot",uz:"Maxsus taklif / chegirma",l:"L4",t:"noun"},
+{de:"wirklich",uz:"Rostdan / haqiqatdan",l:"L4",t:"other"},
+// ===== LEKTION 5 =====
+{de:"die Uhr",uz:"Soat",l:"L5",t:"noun"},
+{de:"das Auto",uz:"Mashina",l:"L5",t:"noun"},
+{de:"das Handy",uz:"Telefon / qo'l telefoni",l:"L5",t:"noun"},
+{de:"zeichnen",uz:"Chizmoq",l:"L5",t:"verb"},
+{de:"der Bleistift",uz:"Qalam",l:"L5",t:"noun"},
+{de:"die Brille",uz:"Ko'zoynak",l:"L5",t:"noun"},
+{de:"das Buch",uz:"Kitob",l:"L5",t:"noun"},
+{de:"die Flasche",uz:"Shisha / flakon / butilka",l:"L5",t:"noun"},
+{de:"die Kamera",uz:"Kamera / fotokamera",l:"L5",t:"noun"},
+{de:"die Kette",uz:"Zanjir / taqinchoq",l:"L5",t:"noun"},
+{de:"der Kugelschreiber",uz:"Ruchka",l:"L5",t:"noun"},
+{de:"der Schlüssel",uz:"Kalit",l:"L5",t:"noun"},
+{de:"die Tasche",uz:"Sumka",l:"L5",t:"noun"},
+{de:"das Material",uz:"Material",l:"L5",t:"noun"},
+{de:"das Holz",uz:"Yog'och",l:"L5",t:"noun"},
+{de:"das Papier",uz:"Qog'oz",l:"L5",t:"noun"},
+{de:"das Metall",uz:"Metall",l:"L5",t:"noun"},
+{de:"das Plastik",uz:"Plastik",l:"L5",t:"noun"},
+{de:"das Glas",uz:"Oyna / shisha",l:"L5",t:"noun"},
+{de:"die Farbe",uz:"Rang",l:"L5",t:"noun"},
+{de:"weiß",uz:"Oq",l:"L5",t:"adj"},
+{de:"gelb",uz:"Sariq",l:"L5",t:"adj"},
+{de:"orange",uz:"To'q sariq",l:"L5",t:"adj"},
+{de:"rot",uz:"Qizil",l:"L5",t:"adj"},
+{de:"grün",uz:"Yashil",l:"L5",t:"adj"},
+{de:"blau",uz:"Ko'k",l:"L5",t:"adj"},
+{de:"braun",uz:"Jigarrang",l:"L5",t:"adj"},
+{de:"schwarz",uz:"Qora",l:"L5",t:"adj"},
+{de:"dunkel-",uz:"To'q (rang)",l:"L5",t:"adj"},
+{de:"hell-",uz:"Och (rang)",l:"L5",t:"adj"},
+{de:"sehen",uz:"Ko'rmoq",l:"L5",t:"verb"},
+{de:"etwas",uz:"Nimadir / biror narsa",l:"L5",t:"other"},
+{de:"viele",uz:"Ko'p",l:"L5",t:"other"},
+{de:"das Ding",uz:"Narsa",l:"L5",t:"noun"},
+{de:"und so weiter",uz:"Va hokazo",l:"L5",t:"phrase"},
+{de:"sagen",uz:"Aytmoq",l:"L5",t:"verb"},
+{de:"fragen",uz:"So'ramoq",l:"L5",t:"verb"},
+{de:"antworten",uz:"Javob bermoq",l:"L5",t:"verb"},
+{de:"weiter",uz:"Davom etmoq / keyin",l:"L5",t:"other"},
+{de:"das Feuerzeug",uz:"Zajigalka",l:"L5",t:"noun"},
+{de:"der Geldbeutel",uz:"Hamyon / pulxalta",l:"L5",t:"noun"},
+{de:"das Taschentuch",uz:"Ro'molcha / salfetka",l:"L5",t:"noun"},
+{de:"der Regen",uz:"Yomg'ir",l:"L5",t:"noun"},
+{de:"auf Deutsch",uz:"Nemis tilida",l:"L5",t:"phrase"},
+{de:"das Wort",uz:"So'z",l:"L5",t:"noun"},
+{de:"bitten",uz:"So'ramoq / iltimos qilmoq",l:"L5",t:"verb"},
+{de:"bitte",uz:"Iltimos / marhamat",l:"L5",t:"phrase"},
+{de:"Noch einmal, bitte",uz:"Yana bir marta, iltimos",l:"L5",t:"phrase"},
+{de:"Wie schreibt man ...?",uz:"Qanday yoziladi ...?",l:"L5",t:"phrase"},
+{de:"schreiben",uz:"Yozmoq",l:"L5",t:"verb"},
+{de:"sich bedanken",uz:"Minnatdorchilik bildirmoq",l:"L5",t:"verb"},
+{de:"danke schön",uz:"Katta rahmat",l:"L5",t:"phrase"},
+{de:"das Problem",uz:"Muammo / masala",l:"L5",t:"noun"},
+{de:"Bitte schön",uz:"Marhamat / iltimos",l:"L5",t:"phrase"},
+{de:"Kein Problem",uz:"Muammo emas / Hech gap yo'q",l:"L5",t:"phrase"},
+{de:"das Wörterbuch",uz:"Lug'at",l:"L5",t:"noun"},
+{de:"die Jacke",uz:"Kurtka / jomper",l:"L5",t:"noun"},
+{de:"das Streichholz",uz:"Gugurt",l:"L5",t:"noun"},
+{de:"die Bürste",uz:"Cho'tka / taroq",l:"L5",t:"noun"},
+{de:"die Seife",uz:"Sovun",l:"L5",t:"noun"},
+{de:"das Handtuch",uz:"Sochiq",l:"L5",t:"noun"},
+{de:"der Föhn",uz:"Soch quritgich / fen",l:"L5",t:"noun"},
+{de:"Ich weiß nicht",uz:"Bilmayman",l:"L5",t:"phrase"},
+{de:"online",uz:"Onlayn",l:"L5",t:"other"},
+{de:"bestellen",uz:"Buyurtma bermoq / zakaz qilmoq",l:"L5",t:"verb"},
+{de:"die Sonne",uz:"Quyosh",l:"L5",t:"noun"},
+{de:"die Sonnenbrille",uz:"Quyosh ko'zoynagi",l:"L5",t:"noun"},
+{de:"die Nummer",uz:"Raqam",l:"L5",t:"noun"},
+{de:"der Kunststoff",uz:"Sintetik / plastmassa",l:"L5",t:"noun"},
+{de:"das Produkt",uz:"Mahsulot",l:"L5",t:"noun"},
+{de:"die Menge",uz:"Miqdor / son",l:"L5",t:"noun"},
+{de:"das Formular",uz:"Anketa / forma",l:"L5",t:"noun"},
+{de:"die Anrede",uz:"Murojaat shakli",l:"L5",t:"noun"},
+{de:"die Adresse",uz:"Manzil",l:"L5",t:"noun"},
+{de:"die Straße",uz:"Ko'cha",l:"L5",t:"noun"},
+{de:"der Ort",uz:"Joy / aholi punkti",l:"L5",t:"noun"},
+{de:"die Postleitzahl",uz:"Pochta indeksi",l:"L5",t:"noun"},
+{de:"die Telefonnummer",uz:"Telefon raqami",l:"L5",t:"noun"},
+{de:"die Hausnummer",uz:"Uy raqami",l:"L5",t:"noun"},
+{de:"nennen",uz:"Atamoq",l:"L5",t:"verb"},
+// ===== LEKTION 6 =====
+{de:"Oh Gott!",uz:"Voy Xudo! / Ey Xudo!",l:"L6",t:"phrase"},
+{de:"der Gott",uz:"Xudo / iloh",l:"L6",t:"noun"},
+{de:"viel",uz:"Ko'p",l:"L6",t:"other"},
+{de:"die Arbeit",uz:"Ish",l:"L6",t:"noun"},
+{de:"Hilfe!",uz:"Yordam!",l:"L6",t:"phrase"},
+{de:"das Passwort",uz:"Parol",l:"L6",t:"noun"},
+{de:"der Traum",uz:"Tush / orzu",l:"L6",t:"noun"},
+{de:"der Albtraum",uz:"Dahshatli tush / kabus",l:"L6",t:"noun"},
+{de:"die Person",uz:"Shaxs / odam",l:"L6",t:"noun"},
+{de:"der Hunger",uz:"Ochlik",l:"L6",t:"noun"},
+{de:"Hunger haben",uz:"Och bo'lmoq",l:"L6",t:"phrase"},
+{de:"telefonieren mit",uz:"... bilan telefon orqali gaplashmoq",l:"L6",t:"verb"},
+{de:"das WLAN",uz:"Wi-Fi / simsiz internet",l:"L6",t:"noun"},
+{de:"der Stift",uz:"Ruchka / qalam",l:"L6",t:"noun"},
+{de:"brauchen",uz:"Kerak bo'lmoq / ehtiyoj sezmoq",l:"L6",t:"verb"},
+{de:"der Kaffee",uz:"Qahva",l:"L6",t:"noun"},
+{de:"die Nachricht",uz:"Xabar",l:"L6",t:"noun"},
+{de:"das Büro",uz:"Ofis / ishxona",l:"L6",t:"noun"},
+{de:"neu",uz:"Yangi",l:"L6",t:"adj"},
+{de:"Viele Grüße",uz:"Ko'p salomlar",l:"L6",t:"phrase"},
+{de:"der Gruß",uz:"Salom / salomlashuv",l:"L6",t:"noun"},
+{de:"das Yoga",uz:"Yoga",l:"L6",t:"noun"},
+{de:"morgen",uz:"Ertaga / tong",l:"L6",t:"other"},
+{de:"leider",uz:"Afsuski",l:"L6",t:"other"},
+{de:"keine Zeit haben",uz:"Vaqt yo'q",l:"L6",t:"phrase"},
+{de:"die Zeit",uz:"Vaqt",l:"L6",t:"noun"},
+{de:"der Termin",uz:"Uchrashuv / belgilangan vaqt",l:"L6",t:"noun"},
+{de:"von",uz:"...dan",l:"L6",t:"other"},
+{de:"Liebe Grüße",uz:"Samimiy salomlar",l:"L6",t:"phrase"},
+{de:"der Laptop",uz:"Noutbuk",l:"L6",t:"noun"},
+{de:"die E-Mail",uz:"Elektron xat",l:"L6",t:"noun"},
+{de:"Auf Wiederhören",uz:"Xayr (telefon orqali)",l:"L6",t:"phrase"},
+{de:"da sein",uz:"Mavjud bo'lmoq",l:"L6",t:"phrase"},
+{de:"Was kann ich für Sie tun?",uz:"Siz uchun nima qila olaman?",l:"L6",t:"phrase"},
+{de:"der Drucker",uz:"Printer",l:"L6",t:"noun"},
+{de:"die Maus",uz:"Sichqoncha",l:"L6",t:"noun"},
+{de:"der Computer",uz:"Kompyuter",l:"L6",t:"noun"},
+{de:"hier",uz:"Bu yerda",l:"L6",t:"other"},
+{de:"der Kalender",uz:"Kalendar",l:"L6",t:"noun"},
+{de:"der Bildschirm",uz:"Ekran",l:"L6",t:"noun"},
+{de:"das Tablet",uz:"Planshet",l:"L6",t:"noun"},
+{de:"die Visitenkarte",uz:"Vizitka",l:"L6",t:"noun"},
+{de:"die Tastatur",uz:"Klaviatura",l:"L6",t:"noun"},
+{de:"dann",uz:"Keyin / shunda",l:"L6",t:"other"},
+{de:"notieren",uz:"Yozib qo'ymoq",l:"L6",t:"verb"},
+{de:"in die Tasche packen",uz:"Sumkaga solmoq",l:"L6",t:"phrase"},
+{de:"der Schreibtisch",uz:"Yozuv stoli",l:"L6",t:"noun"},
+{de:"der Arbeitsplatz",uz:"Ish joyi",l:"L6",t:"noun"},
+{de:"Ach, da ist er ja!",uz:"Voy, mana u!",l:"L6",t:"phrase"},
+{de:"ach",uz:"Voy / eh",l:"L6",t:"other"},
+{de:"schon wieder",uz:"Yana / yana bir bor",l:"L6",t:"phrase"},
+{de:"vielleicht",uz:"Balki",l:"L6",t:"other"},
+// ===== LEKTION 7 =====
+{de:"können",uz:"Qila olmoq",l:"L7",t:"verb"},
+{de:"tanzen",uz:"Raqsga tushmoq",l:"L7",t:"verb"},
+{de:"toll",uz:"Ajoyib",l:"L7",t:"adj"},
+{de:"normal",uz:"Oddiy",l:"L7",t:"adj"},
+{de:"komisch",uz:"G'alati",l:"L7",t:"adj"},
+{de:"blöd",uz:"Ahmoqona",l:"L7",t:"adj"},
+{de:"interessant",uz:"Qiziqarli",l:"L7",t:"adj"},
+{de:"lustig",uz:"Kulgili",l:"L7",t:"adj"},
+{de:"überall",uz:"Hamma joyda",l:"L7",t:"other"},
+{de:"hören",uz:"Eshitmoq",l:"L7",t:"verb"},
+{de:"zurzeit",uz:"Hozirgi paytda",l:"L7",t:"other"},
+{de:"immer",uz:"Har doim",l:"L7",t:"other"},
+{de:"das Hobby",uz:"Sevimli mashg'ulot",l:"L7",t:"noun"},
+{de:"kochen",uz:"Ovqat pishirmoq",l:"L7",t:"verb"},
+{de:"singen",uz:"Qo'shiq aytmoq",l:"L7",t:"verb"},
+{de:"schwimmen",uz:"Suzmoq",l:"L7",t:"verb"},
+{de:"fotografieren",uz:"Suratga olmoq",l:"L7",t:"verb"},
+{de:"Schach spielen",uz:"Shaxmat o'ynamoq",l:"L7",t:"phrase"},
+{de:"malen",uz:"Chizmoq",l:"L7",t:"verb"},
+{de:"backen",uz:"Pishiriq tayyorlamoq (pechda pishirmoq)",l:"L7",t:"verb"},
+{de:"Fußball spielen",uz:"Futbol o'ynamoq",l:"L7",t:"phrase"},
+{de:"Tennis spielen",uz:"Tennis o'ynamoq",l:"L7",t:"phrase"},
+{de:"Gitarre spielen",uz:"Gitara chalmoq",l:"L7",t:"phrase"},
+{de:"Rad / Fahrrad fahren",uz:"Velosiped minmoq",l:"L7",t:"phrase"},
+{de:"Ski fahren",uz:"Chang'ida uchmoq",l:"L7",t:"phrase"},
+{de:"reiten",uz:"Ot minmoq",l:"L7",t:"verb"},
+{de:"wirklich",uz:"Haqiqatan",l:"L7",t:"other"},
+{de:"Herzlichen Dank!",uz:"Chin dildan rahmat!",l:"L7",t:"phrase"},
+{de:"auch nicht",uz:"Ham emas",l:"L7",t:"phrase"},
+{de:"auflegen",uz:"(Musiqa) qo'ymoq",l:"L7",t:"verb"},
+{de:"mixen",uz:"Aralashtirmoq (musiqa mikslash)",l:"L7",t:"verb"},
+{de:"der DJ",uz:"Di-jey",l:"L7",t:"noun"},
+{de:"lieben",uz:"Sevmoq",l:"L7",t:"verb"},
+{de:"das Kickboxen",uz:"Kikboks",l:"L7",t:"noun"},
+{de:"die Senioren",uz:"Qariyalar",l:"L7",t:"noun"},
+{de:"das Seniorenheim",uz:"Qariyalar uyi",l:"L7",t:"noun"},
+{de:"gehen",uz:"Yurmoq / bormoq",l:"L7",t:"verb"},
+{de:"die Versicherung",uz:"Sug'urta",l:"L7",t:"noun"},
+{de:"der Kaufmann",uz:"Savdogar",l:"L7",t:"noun"},
+{de:"die Freizeit",uz:"Bo'sh vaqt",l:"L7",t:"noun"},
+{de:"oft",uz:"Tez-tez",l:"L7",t:"other"},
+{de:"der Klub",uz:"Klub",l:"L7",t:"noun"},
+{de:"das Konzert",uz:"Kontsert",l:"L7",t:"noun"},
+{de:"das Start-up",uz:"Startap (yangi biznes)",l:"L7",t:"noun"},
+{de:"das Fitnessstudio",uz:"Fitnes zali",l:"L7",t:"noun"},
+{de:"nie",uz:"Hech qachon",l:"L7",t:"other"},
+{de:"lange",uz:"Uzoq vaqt",l:"L7",t:"other"},
+{de:"manchmal",uz:"Ba'zida",l:"L7",t:"other"},
+{de:"lesen",uz:"O'qimoq",l:"L7",t:"verb"},
+{de:"Freunde treffen",uz:"Do'stlar bilan uchrashmoq",l:"L7",t:"phrase"},
+{de:"der Freund",uz:"Do'st",l:"L7",t:"noun"},
+{de:"die Freundin",uz:"Dugona",l:"L7",t:"noun"},
+{de:"fahren",uz:"Haydamoq / minmoq",l:"L7",t:"verb"},
+{de:"der Ausflug",uz:"Sayohat / chiqish",l:"L7",t:"noun"},
+{de:"das Radio",uz:"Radio",l:"L7",t:"noun"},
+{de:"im Internet surfen",uz:"Internetda sayr qilmoq",l:"L7",t:"phrase"},
+{de:"das Internet",uz:"Internet",l:"L7",t:"noun"},
+{de:"Spaß machen",uz:"Zavq bag'ishlamoq",l:"L7",t:"phrase"},
+{de:"der Spaß",uz:"Zavq / quvonch",l:"L7",t:"noun"},
+{de:"Lieblings-",uz:"Sevimli (prefiks: Lieblingsbuch = sevimli kitob)",l:"L7",t:"other"},
+{de:"gern",uz:"Mamnuniyat bilan (bajonidil)",l:"L7",t:"other"},
+{de:"in deiner Freizeit",uz:"Bo'sh vaqtingda",l:"L7",t:"phrase"},
+// ===== LEKTION 8 =====
+{de:"das Schwimmbad",uz:"Suzish havzasi",l:"L8",t:"noun"},
+{de:"das Kino",uz:"Kino",l:"L8",t:"noun"},
+{de:"heute Nachmittag um vier?",uz:"Bugun tushdan keyin soat to'rtda?",l:"L8",t:"phrase"},
+{de:"der Nachmittag",uz:"Tushdan keyin",l:"L8",t:"noun"},
+{de:"um",uz:"Da (soat ifodasida)",l:"L8",t:"other"},
+{de:"der Wochentag",uz:"Hafta kuni",l:"L8",t:"noun"},
+{de:"die Wochentage",uz:"Hafta kunlari",l:"L8",t:"noun"},
+{de:"die Woche",uz:"Hafta",l:"L8",t:"noun"},
+{de:"der Montag",uz:"Dushanba",l:"L8",t:"noun"},
+{de:"der Dienstag",uz:"Seshanba",l:"L8",t:"noun"},
+{de:"der Mittwoch",uz:"Chorshanba",l:"L8",t:"noun"},
+{de:"der Donnerstag",uz:"Payshanba",l:"L8",t:"noun"},
+{de:"der Freitag",uz:"Juma",l:"L8",t:"noun"},
+{de:"der Samstag",uz:"Shanba",l:"L8",t:"noun"},
+{de:"der Sonntag",uz:"Yakshanba",l:"L8",t:"noun"},
+{de:"Wann?",uz:"Qachon?",l:"L8",t:"phrase"},
+{de:"gehen wir ins Kino?",uz:"Kinoga boramizmi?",l:"L8",t:"phrase"},
+{de:"Am Freitag.",uz:"Juma kuni",l:"L8",t:"phrase"},
+{de:"das Wochenende",uz:"Hafta oxiri",l:"L8",t:"noun"},
+{de:"am Wochenende",uz:"Hafta oxirida",l:"L8",t:"phrase"},
+{de:"frei",uz:"Bo'sh (dam olish)",l:"L8",t:"adj"},
+{de:"Eine Woche frei.",uz:"Bir hafta dam olish",l:"L8",t:"phrase"},
+{de:"der Chat",uz:"Chat / yozishma",l:"L8",t:"noun"},
+{de:"die Nacht",uz:"Tun",l:"L8",t:"noun"},
+{de:"in der Nacht",uz:"Tunida",l:"L8",t:"phrase"},
+{de:"Das weiß ich noch nicht.",uz:"Hali bilmayman",l:"L8",t:"phrase"},
+{de:"wissen",uz:"Bilmoq",l:"L8",t:"verb"},
+{de:"Ich weiß noch nicht.",uz:"Hali bilmayman",l:"L8",t:"phrase"},
+{de:"Lust auf …",uz:"... qilish istagi",l:"L8",t:"phrase"},
+{de:"Keine Lust.",uz:"Istak yo'q",l:"L8",t:"phrase"},
+{de:"die Lust",uz:"Istak / xohish",l:"L8",t:"noun"},
+{de:"die Idee",uz:"G'oya / fikr",l:"L8",t:"noun"},
+{de:"Gute Idee.",uz:"Yaxshi g'oya",l:"L8",t:"phrase"},
+{de:"um Viertel nach",uz:"Chorak o'tgach",l:"L8",t:"phrase"},
+{de:"um halb",uz:"Yarimda (soat ifodasida)",l:"L8",t:"phrase"},
+{de:"spät",uz:"Kech",l:"L8",t:"adj"},
+{de:"oder",uz:"Yoki",l:"L8",t:"other"},
+{de:"okay",uz:"Mayli",l:"L8",t:"phrase"},
+{de:"Bis dann!",uz:"Ko'rishguncha!",l:"L8",t:"phrase"},
+{de:"der Morgen",uz:"Ertalab",l:"L8",t:"noun"},
+{de:"der Vormittag",uz:"Tushdan oldin",l:"L8",t:"noun"},
+{de:"der Mittag",uz:"Peshin payti",l:"L8",t:"noun"},
+{de:"der Abend",uz:"Kechqurun",l:"L8",t:"noun"},
+{de:"Freizeit",uz:"Bo'sh vaqt",l:"L8",t:"noun"},
+{de:"das Museum",uz:"Muzey",l:"L8",t:"noun"},
+{de:"das Theater",uz:"Teatr",l:"L8",t:"noun"},
+{de:"das Café",uz:"Kafe",l:"L8",t:"noun"},
+{de:"die Ausstellung",uz:"Ko'rgazma",l:"L8",t:"noun"},
+{de:"die Bar",uz:"Bar",l:"L8",t:"noun"},
+{de:"das Restaurant",uz:"Restoran",l:"L8",t:"noun"},
+{de:"Gehen wir in einen Klub?",uz:"Klubga boramizmi?",l:"L8",t:"phrase"},
+{de:"Die Uhrzeit",uz:"Vaqt (soat ifodasida)",l:"L8",t:"noun"},
+{de:"Wie viel Uhr …?",uz:"Soat nechchi?",l:"L8",t:"phrase"},
+{de:"Es ist halb vier.",uz:"Soat uch yarim",l:"L8",t:"phrase"},
+{de:"Wie spät …?",uz:"Soat nechchi?",l:"L8",t:"phrase"},
+{de:"Ja, genau.",uz:"Ha, aynan shunday.",l:"L8",t:"phrase"},
+{de:"Es ist Viertel vor drei.",uz:"Soat uchgacha chorak qoldi",l:"L8",t:"phrase"},
+{de:"Am Morgen",uz:"Ertalab",l:"L8",t:"phrase"},
+{de:"Heute arbeite ich",uz:"Bugun ishlayman",l:"L8",t:"phrase"},
+{de:"aber morgen habe ich frei.",uz:"Lekin ertaga dam olaman",l:"L8",t:"phrase"},
+{de:"vor …",uz:"... gacha",l:"L8",t:"other"},
+{de:"Viertel",uz:"Chorak",l:"L8",t:"noun"},
+{de:"nach …",uz:"... o'tgach",l:"L8",t:"other"},
+{de:"halb …",uz:"Yarim",l:"L8",t:"other"},
+{de:"der Vorschlag",uz:"Taklif",l:"L8",t:"noun"},
+{de:"die Frage",uz:"Savol",l:"L8",t:"noun"},
+{de:"die Antwort",uz:"Javob",l:"L8",t:"noun"},
+{de:"tut mir leid",uz:"Uzr / afsusdaman",l:"L8",t:"phrase"},
+{de:"ich kann leider nicht.",uz:"Afsuski, qila olmayman",l:"L8",t:"phrase"},
+];
+
+const TM={noun:"bt-noun",verb:"bt-verb",adj:"bt-adj",phrase:"bt-phrase",other:"bt-other"};
+const TL={noun:"ot",verb:"fe'l",adj:"sifat",phrase:"ibora",other:"boshqa"};
+let curL="ALL",mode="flash",queue=[],curIdx=0,flipped=false;
+let xp=0,streak=0,lives=5,tot=0,ok=0,wr=0,lektDone={};
+
+function gw(){return curL==="ALL"?WORDS:WORDS.filter(w=>w.l===curL);}
+function sh(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+function buildL(){
+  const el=document.getElementById("ltabs");
+  const opts=["ALL","L1","L2","L3","L4","L5","L6","L7","L8"];
+  const nm={ALL:"Hammasi",L1:"L1: Salomlashish",L2:"L2: Kasb & oila",L3:"L3: Oila & tillar",L4:"L4: Mebel & narx",L5:"L5: Narsalar & ranglar",L6:"L6: Ish & texno",L7:"L7: Hobbi & vaqt",L8:"L8: Hafta kunlari"};
+  el.innerHTML="";
+  opts.forEach(l=>{
+    const b=document.createElement("button");
+    b.className="ltab"+(l===curL?" active":"")+(lektDone[l]?" done":"");
+    b.textContent=(lektDone[l]?"✓ ":"")+nm[l];
+    b.onclick=()=>{curL=l;buildL();resetQ();};
+    el.appendChild(b);
+  });
+}
+
+function resetQ(){queue=sh(gw());curIdx=0;flipped=false;loadWord();upProg();}
+
+function setMode(m,el){
+  mode=m;
+  document.querySelectorAll(".mtab").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active");
+  ["flashPanel","quizPanel","typePanel","uz2dePanel"].forEach(id=>document.getElementById(id).style.display="none");
+  document.getElementById(m==="flash"?"flashPanel":m==="quiz"?"quizPanel":m==="type"?"typePanel":"uz2dePanel").style.display="block";
+  resetQ();
+}
+
+function loadWord(){
+  if(curIdx>=queue.length){endRound();return;}
+  const w=queue[curIdx];flipped=false;
+  if(mode==="flash"){
+    document.getElementById("mainCard").className="card";
+    document.getElementById("fLekt").textContent=w.l;
+    const bt=document.getElementById("fType");bt.className="badge-type "+(TM[w.t]||"bt-other");bt.textContent=TL[w.t]||w.t;
+    document.getElementById("fDe").textContent=w.de;
+    document.getElementById("fUz").textContent=w.uz;document.getElementById("fUz").style.display="none";
+    document.getElementById("fHint").style.display="block";document.getElementById("fTap").style.display="block";
+    document.getElementById("btnHard").style.display="none";document.getElementById("btnEasy").style.display="none";
+    document.getElementById("btnNext").style.display="inline-flex";
+  }else if(mode==="quiz"){
+    document.getElementById("qLekt").textContent=w.l;document.getElementById("qDe").textContent=w.de;
+    const g=document.getElementById("optGrid");g.innerHTML="";
+    const wr2=sh(gw().filter(x=>x.uz!==w.uz)).slice(0,3);
+    sh([w,...wr2]).forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o.uz;b.onclick=()=>chkQ(o.uz,w.uz,b);g.appendChild(b);});
+  }else if(mode==="type"){
+    document.getElementById("tLekt").textContent=w.l;document.getElementById("tUz").textContent=w.uz;
+    const inp=document.getElementById("typeInput");inp.value="";inp.disabled=false;
+    document.getElementById("typeFb").style.display="none";document.getElementById("typeNextBtn").style.display="none";
+    setTimeout(()=>inp.focus(),60);
+  }else{
+    document.getElementById("u2Lekt").textContent=w.l;document.getElementById("u2Uz").textContent=w.uz;
+    const g=document.getElementById("u2Grid");g.innerHTML="";
+    const wr2=sh(gw().filter(x=>x.de!==w.de)).slice(0,3);
+    sh([w,...wr2]).forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o.de;b.onclick=()=>chkU(o.de,w.de,b);g.appendChild(b);});
+  }
+  upProg();
+}
+
+function flipCard(){
+  if(mode!=="flash")return;flipped=!flipped;
+  document.getElementById("fUz").style.display=flipped?"block":"none";
+  document.getElementById("fHint").style.display=flipped?"none":"block";
+  document.getElementById("fTap").style.display=flipped?"none":"block";
+  document.getElementById("btnHard").style.display=flipped?"inline-flex":"none";
+  document.getElementById("btnEasy").style.display=flipped?"inline-flex":"none";
+  document.getElementById("btnNext").style.display=flipped?"none":"inline-flex";
+}
+
+function answerFlash(good){
+  const c=document.getElementById("mainCard");
+  if(good){gainXP(10);c.className="card correct-flash";}else{loseLife();c.className="card wrong-flash";}
+  tot++;if(good)ok++;else wr++;upStats();setTimeout(()=>{curIdx++;loadWord();},480);
+}
+
+function chkQ(chosen,correct,btn){
+  document.querySelectorAll("#optGrid .opt").forEach(b=>b.onclick=null);
+  const good=chosen===correct;btn.className="opt "+(good?"correct":"wrong");
+  if(!good){loseLife();document.querySelectorAll("#optGrid .opt").forEach(b=>{if(b.textContent===correct)b.className="opt correct";});}
+  else gainXP(15);
+  tot++;if(good)ok++;else wr++;upStats();setTimeout(()=>{curIdx++;loadWord();},850);
+}
+
+function checkType(){
+  const w=queue[curIdx];const val=document.getElementById("typeInput").value.trim().toLowerCase();
+  const tgt=w.de.toLowerCase();const good=val===tgt||(val.length>=3&&tgt.startsWith(val));
+  const fb=document.getElementById("typeFb");
+  fb.style.display="block";fb.className="feedback "+(good?"fb-ok":"fb-no");
+  fb.innerHTML=good?"✓ To'g'ri! <strong>"+w.de+"</strong>":"✗ Xato. To'g'ri: <strong>"+w.de+"</strong>";
+  document.getElementById("typeInput").disabled=true;document.getElementById("typeNextBtn").style.display="inline-flex";
+  if(good)gainXP(20);else loseLife();
+  tot++;if(good)ok++;else wr++;upStats();
+}
+
+function chkU(chosen,correct,btn){
+  document.querySelectorAll("#u2Grid .opt").forEach(b=>b.onclick=null);
+  const good=chosen===correct;btn.className="opt "+(good?"correct":"wrong");
+  if(!good){loseLife();document.querySelectorAll("#u2Grid .opt").forEach(b=>{if(b.textContent===correct)b.className="opt correct";});}
+  else gainXP(15);
+  tot++;if(good)ok++;else wr++;upStats();setTimeout(()=>{curIdx++;loadWord();},850);
+}
+
+function nextWord(){curIdx++;loadWord();}
+function shuffleNow(){queue=sh(queue);curIdx=0;loadWord();}
+
+function gainXP(amt){
+  streak++;const bonus=streak>=5?2:streak>=3?1.5:1;xp+=Math.round(amt*bonus);
+  document.getElementById("xpNum").textContent=xp+" XP";
+  document.getElementById("xpFill").style.width=Math.min(100,(xp%300)/3)+"%";
+  document.getElementById("streakN").textContent=streak;
+  document.getElementById("sXp").textContent=xp;
+  if(streak%5===0&&streak>0)showBanner("🔥 "+streak+" ketma-ket! +"+(Math.round(amt*bonus))+" XP bonus!");
+}
+
+function loseLife(){
+  streak=0;document.getElementById("streakN").textContent=0;
+  lives=Math.max(0,lives-1);
+  document.getElementById("livesEl").innerHTML="❤️".repeat(lives)+"🖤".repeat(5-lives);
+  if(lives===0)setTimeout(()=>{lives=5;document.getElementById("livesEl").innerHTML="❤️❤️❤️❤️❤️";},1500);
+}
+
+function upStats(){document.getElementById("sTot").textContent=tot;document.getElementById("sOk").textContent=ok;document.getElementById("sWr").textContent=wr;}
+function upProg(){const p=queue.length?Math.round(curIdx/queue.length*100):0;document.getElementById("progFill").style.width=p+"%";}
+function endRound(){if(curL!=="ALL")lektDone[curL]=true;buildL();showBanner("🎉 Darslik tugadi! Ajoyib!");queue=sh(gw());curIdx=0;setTimeout(loadWord,1200);}
+function showBanner(msg){const el=document.getElementById("levelup");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2500);}
+function resetAll(){tot=0;ok=0;wr=0;xp=0;streak=0;lives=5;lektDone={};["sTot","sOk","sWr","sXp"].forEach(id=>document.getElementById(id).textContent=0);document.getElementById("xpNum").textContent="0 XP";document.getElementById("xpFill").style.width="0%";document.getElementById("streakN").textContent=0;document.getElementById("livesEl").innerHTML="❤️❤️❤️❤️❤️";buildL();resetQ();}
+
+buildL();resetQ();
+</script>
+</body>
+</html>
